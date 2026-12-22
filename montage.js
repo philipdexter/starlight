@@ -1,7 +1,6 @@
 const montage = document.querySelector('.memory-montage');
 const player = montage.querySelector('.blue-memory video');
 const clips = montage.querySelectorAll('.memory-plane video');
-const replay = document.querySelector('.replay');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let started = false;
 let gatherTimer;
@@ -10,7 +9,6 @@ function finishGathering() {
   clearTimeout(gatherTimer);
   montage.removeAttribute('data-gathering');
   clips.forEach(clip => clip.pause());
-  replay.disabled = false;
 }
 
 function playMontage() {
@@ -28,7 +26,6 @@ function begin() {
     playMontage();
     return;
   }
-  replay.disabled = true;
   montage.setAttribute('data-gathering', '');
   clips.forEach(clip => {
     clip.currentTime = 0;
@@ -36,9 +33,6 @@ function begin() {
   });
   gatherTimer = setTimeout(playMontage, 3600);
 }
-
-replay.hidden = false;
-replay.addEventListener('click', begin);
 
 const observer = new IntersectionObserver(entries => {
   if (entries[0].isIntersecting && !started && !motion.matches) {
