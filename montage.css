@@ -1,26 +1,6 @@
 .montage-page { min-height: 100svh; background: var(--ink); }
 .montage-intro { padding-block: 1.65rem .6rem; }
 .montage-intro h1 { font-size: clamp(4.5rem, 8.5vw, 7.7rem); }
-.wordmark > .wordmark-i {
-  position: relative;
-  display: inline-block;
-  font-size: 1em;
-  line-height: 1;
-  margin: 0;
-  transform: none;
-}
-.wordmark-i::before {
-  content: "☆";
-  position: absolute;
-  left: 50%;
-  top: 24%;
-  font-size: .20em;
-  line-height: 1;
-  transform: translate(-50%, -50%) rotate(-12deg);
-  letter-spacing: 0;
-  color: inherit;
-}
-
 .montage-intro p { margin: .95rem auto .3rem; max-width: 46ch; text-wrap: balance; }
 .store-preview {
   display: inline-flex;
