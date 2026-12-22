@@ -14,7 +14,7 @@ function finishGathering() {
 function playMontage() {
   finishGathering();
   player.play().catch(() => {
-    // Native controls remain available if the browser blocks autoplay.
+    // The poster remains visible if the browser blocks autoplay.
   });
 }
 
@@ -43,5 +43,8 @@ const observer = new IntersectionObserver(entries => {
 observer.observe(montage);
 
 motion.addEventListener('change', event => {
-  if (event.matches && montage.hasAttribute('data-gathering')) finishGathering();
+  if (event.matches) {
+    if (montage.hasAttribute('data-gathering')) finishGathering();
+    player.pause();
+  }
 });
